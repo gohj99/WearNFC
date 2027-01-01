@@ -3,6 +3,7 @@ package com.gohj99.wearnfc
 import android.app.Application
 import com.gohj99.wearnfc.runtime.CardManager
 import com.gohj99.wearnfc.runtime.Config
+import com.gohj99.wearnfc.runtime.UpdateManager
 
 /**
  * Application 入口。
@@ -17,5 +18,7 @@ class WearNFC : Application() {
         super.onCreate()
         Config.init(this)
         CardManager.init(this)
+        UpdateManager.initialize(this)
+        UpdateManager.checkOnStartup()
     }
 }

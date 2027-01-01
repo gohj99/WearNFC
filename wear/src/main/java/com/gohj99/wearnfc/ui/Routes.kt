@@ -9,6 +9,7 @@ object Destinations {
     const val FIX_NFC = "fix_nfc"
     const val REFRESH_NFC = "refresh_nfc"
     const val ABOUT = "about"
+    const val UPDATE = "update"
     const val ADD_CARD = "add_card"
     const val CARD_DETAIL = "card_detail"
     const val CARD_DETAIL_ROUTE = "$CARD_DETAIL/{cardId}"

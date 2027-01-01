@@ -147,15 +147,57 @@ static int fail(const char *operation) {
     return 1;
 }
 
+/* BakaSU v1.0.0 Natives.setDefaultUmountModules uses a dedicated non-root
+ * profile. Its use_default remains true, unlike a per-app override. */
+static int default_umount(int fd, const char *action) {
+    const struct app_profile key = {
+        .version = KSU_APP_PROFILE_VER,
+        .key = "$",
+        .curr_uid = 9999,
+    };
+    struct app_profile profile = key;
+    bool found = read_profile(fd, &profile) == 0;
+    if (!found && errno != ENOENT) return fail("read default module profile");
+    if (found && (profile.allow_su || profile.curr_uid != key.curr_uid ||
+                  strncmp(profile.key, key.key, sizeof(key.key)) != 0)) {
+        (void)fprintf(stderr, "Unexpected default module profile\n");
+        return 1;
+    }
+    /* The kernel unmounts modules by default if this profile is absent. */
+    bool current = !found || profile.nrp_config.profile.umount_modules;
+    if (strcmp(action, "get") != 0) {
+        bool requested = strcmp(action, "on") == 0;
+        if (current != requested) {
+            profile = key;
+            profile.nrp_config.use_default = true;
+            profile.nrp_config.profile.umount_modules = requested;
+            if (write_profile(fd, &profile) != 0) return fail("write default module profile");
+            profile = key;
+            if (read_profile(fd, &profile) != 0) return fail("verify default module profile");
+            if (profile.allow_su || profile.curr_uid != key.curr_uid ||
+                strncmp(profile.key, key.key, sizeof(key.key)) != 0 ||
+                profile.nrp_config.profile.umount_modules != requested) {
+                (void)fprintf(stderr, "Default module profile verification failed\n");
+                return 1;
+            }
+            current = requested;
+        }
+    }
+    (void)printf("default_umount=%d\n", current ? 1 : 0);
+    return 0;
+}
+
 int main(int argc, char **argv) {
-    if (argc != 3 || strcmp(argv[1], "repair") != 0) {
-        (void)fprintf(stderr, "usage: ksu_profile_helper repair <uid>\n");
+    bool defaults = argc == 3 && strcmp(argv[1], "default-umount") == 0;
+    if (argc != 3 || (defaults ? (strcmp(argv[2], "get") != 0 && strcmp(argv[2], "on") != 0 &&
+                                 strcmp(argv[2], "off") != 0) : strcmp(argv[1], "repair") != 0)) {
+        (void)fprintf(stderr, "usage: ksu_profile_helper repair <uid> | default-umount get|on|off\n");
         return 2;
     }
 
     char *end = NULL;
-    long uid = strtol(argv[2], &end, 10);
-    if (end == argv[2] || *end != '\0' || uid < 0 || uid > INT32_MAX) {
+    long uid = defaults ? 0 : strtol(argv[2], &end, 10);
+    if (!defaults && (end == argv[2] || *end != '\0' || uid < 0 || uid > INT32_MAX)) {
         (void)fprintf(stderr, "invalid uid\n");
         return 2;
     }
@@ -168,6 +210,7 @@ int main(int argc, char **argv) {
     if (become_manager(fd) != 0) {
         return 1;
     }
+    if (defaults) return default_umount(fd, argv[2]);
 
     struct app_profile profile = {0};
     profile.version = KSU_APP_PROFILE_VER;

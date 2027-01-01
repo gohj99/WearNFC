@@ -25,17 +25,45 @@
     <string name="settings_module">模拟设置</string>
     <string name="settings_refresh_nfc">NFC 刷新等待时间</string>
     <string name="settings_fix_nfc">修复 NFC</string>
+    <string name="settings_update">检查更新</string>
     <string name="settings_about">关于</string>
+
+    <!-- 应用更新 -->
+    <string name="update_title">检查更新</string>
+    <string name="update_status_idle">可以检查更新。</string>
+    <string name="update_status_checking">正在检查最新稳定版本…</string>
+    <string name="update_status_retry_wait">检查失败，将稍后重试…</string>
+    <string name="update_status_current">当前已是最新版本。</string>
+    <string name="update_status_available">发现新版本。</string>
+    <string name="update_status_downloading">正在下载更新…</string>
+    <string name="update_status_ready">更新已下载，可以安装。</string>
+    <string name="update_status_permission">请允许此应用安装更新。</string>
+    <string name="update_status_installer_opened">系统安装器已打开。</string>
+    <string name="update_status_installing">正在安装更新…</string>
+    <string name="update_status_installed">更新已安装。</string>
+    <string name="update_status_error">更新未完成。</string>
+    <string name="update_version">版本 %1$s</string>
+    <string name="update_permission_hint">请在系统设置中开启“允许来自此来源”，然后返回此处安装。</string>
+    <string name="update_action_check">再次检查</string>
+    <string name="update_action_install">安装更新</string>
+    <string name="update_action_retry_install">重试安装</string>
+    <string name="update_action_download_install">下载并安装</string>
 
     <!-- KernelSU NFC profile repair -->
     <string name="fix_nfc_title">修复 NFC</string>
-    <string name="fix_nfc_description">检查 com.android.nfc 的 KernelSU 应用配置，并允许模块修改作用于该应用。</string>
-    <string name="fix_nfc_action">检查并修复</string>
-    <string name="fix_nfc_working">检查中…</string>
-    <string name="fix_nfc_status_ready">尚未检查配置。</string>
+    <string name="fix_nfc_description">仅调整系统 NFC 的模块挂载</string>
+    <string name="fix_nfc_action">普通修复</string>
+    <string name="fix_nfc_strong">强力修复</string>
+    <string name="fix_nfc_strong_description">调整 BakaSU 全局设置</string>
+    <string name="fix_nfc_strong_warning">将开启“隐藏 SELinux 修改”，关闭“默认卸载模块”。使用默认配置的应用也将看到模块修改。是否继续？</string>
+    <string name="fix_nfc_strong_fixed">两项设置已保存并验证。请重启手表后再测试 NFC。</string>
+    <string name="fix_nfc_strong_ok">已开启“隐藏 SELinux 修改”，并关闭“默认卸载模块”。无需更改。</string>
+    <string name="fix_nfc_unavailable">无法调整“隐藏 SELinux 修改”。请检查 BakaSU 版本、Root 授权及设置是否受管。</string>
+    <string name="fix_nfc_recovery_failed">强力修复未完成，无法确认已恢复原设置。请在 BakaSU 中核对两个开关。</string>
+    <string name="fix_nfc_working">修复中…</string>
     <string name="fix_nfc_status_ok">NFC 应用配置已设为自定义，模块修改已启用。</string>
     <string name="fix_nfc_status_fixed">NFC 应用配置已修复并验证。</string>
-    <string name="fix_nfc_status_failed">无法检查或修复 NFC 配置：%1$s</string>
+    <string name="fix_nfc_status_failed">修复失败（%1$s）</string>
     <string name="fix_nfc_package_missing">未找到安卓 NFC 组件。</string>
 
     <!-- NFC 刷新设置 -->

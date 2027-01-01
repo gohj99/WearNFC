@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -22,11 +23,13 @@ import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavHostState
 import com.gohj99.wearnfc.nfc.WearNfcHostApduService
 import com.gohj99.wearnfc.runtime.RuntimeErrors
+import com.gohj99.wearnfc.runtime.UpdateManager
 import com.gohj99.wearnfc.ui.addcard.AddCardScreen
 import com.gohj99.wearnfc.ui.main.MainScreen
 import com.gohj99.wearnfc.ui.main.NfcModulePage
 import com.gohj99.wearnfc.ui.main.settings.FixNfcPage
 import com.gohj99.wearnfc.ui.main.settings.RefreshNfcPage
+import com.gohj99.wearnfc.ui.main.settings.UpdateCheckPage
 import com.gohj99.wearnfc.ui.theme.WearNFCTheme
 import com.gohj99.wearnfc.utils.GlobalAppState
 import com.gohj99.wearnfc.utils.LocalGlobalAppState
@@ -62,6 +65,14 @@ class MainActivity : ComponentActivity() {
 
                 val startupError by viewModel.startupError.collectAsState()
                 val runtimeError by RuntimeErrors.error.collectAsState()
+                val updateSnapshot by UpdateManager.state.collectAsState()
+
+                LaunchedEffect(updateSnapshot.openUpdatePage) {
+                    if (updateSnapshot.openUpdatePage) {
+                        navController.navigate(Destinations.UPDATE) { launchSingleTop = true }
+                        UpdateManager.consumeAutoOpenRequest()
+                    }
+                }
 
                 CompositionLocalProvider(
                     LocalGlobalAppState provides appState,
@@ -86,6 +97,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(Destinations.ABOUT) {
                             AboutPage()
+                        }
+                        composable(Destinations.UPDATE) {
+                            UpdateCheckPage()
                         }
                         composable(Destinations.ADD_CARD) {
                             AddCardScreen()
@@ -119,6 +133,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        UpdateManager.onActivityResumed()
         // 注册前台首选 HCE 服务，确保 DH 路由优先于其他支付/HCE App。
         // 不调用 enableReaderMode：读卡器模式与 HCE 卡模拟互斥，
         // Reader Mode 由 AddCardScreen（添加卡片流程）自行开关。

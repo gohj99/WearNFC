@@ -110,6 +110,17 @@ internal fun SettingsPage(
             }
             item {
                 FilledTonalButton(
+                    onClick = { navController?.navigate(Destinations.UPDATE) },
+                    transformation = SurfaceTransformation(transformationSpec),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec),
+                ) {
+                    Text(stringResource(R.string.settings_update))
+                }
+            }
+            item {
+                FilledTonalButton(
                     onClick = { navController?.navigate(Destinations.ABOUT) },
                     transformation = SurfaceTransformation(transformationSpec),
                     modifier = Modifier

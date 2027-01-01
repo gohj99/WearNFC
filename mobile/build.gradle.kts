@@ -13,8 +13,8 @@ android {
         applicationId = "com.gohj99.wearnfc"
         minSdk = 30
         targetSdk = 37
-        versionCode = 9
-        versionName = "2.6"
+        versionCode = 10
+        versionName = "2.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

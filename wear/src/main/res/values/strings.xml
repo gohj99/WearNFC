@@ -24,17 +24,45 @@
     <string name="settings_module">Emulation settings</string>
     <string name="settings_refresh_nfc">NFC refresh wait</string>
     <string name="settings_fix_nfc">Fix NFC</string>
+    <string name="settings_update">Check for updates</string>
     <string name="settings_about">About</string>
+
+    <!-- App updates -->
+    <string name="update_title">Check for updates</string>
+    <string name="update_status_idle">Ready to check for updates.</string>
+    <string name="update_status_checking">Checking for the latest stable release…</string>
+    <string name="update_status_retry_wait">The check failed. Retrying soon…</string>
+    <string name="update_status_current">You are using the latest version.</string>
+    <string name="update_status_available">A newer version is available.</string>
+    <string name="update_status_downloading">Downloading the update…</string>
+    <string name="update_status_ready">The update is downloaded and ready to install.</string>
+    <string name="update_status_permission">Allow this app to install the update.</string>
+    <string name="update_status_installer_opened">The system installer is open.</string>
+    <string name="update_status_installing">Installing the update…</string>
+    <string name="update_status_installed">Update installed.</string>
+    <string name="update_status_error">Could not complete the update.</string>
+    <string name="update_version">Version %1$s</string>
+    <string name="update_permission_hint">Enable “Allow from this source” in Android settings, then return here to install.</string>
+    <string name="update_action_check">Check again</string>
+    <string name="update_action_install">Install update</string>
+    <string name="update_action_retry_install">Retry installation</string>
+    <string name="update_action_download_install">Download and install</string>
 
     <!-- KernelSU NFC profile repair -->
     <string name="fix_nfc_title">Fix NFC</string>
-    <string name="fix_nfc_description">Check the KernelSU app profile for com.android.nfc and allow module changes to apply.</string>
-    <string name="fix_nfc_action">Check and fix</string>
-    <string name="fix_nfc_working">Checking…</string>
-    <string name="fix_nfc_status_ready">Profile has not been checked.</string>
+    <string name="fix_nfc_description">System NFC profile only</string>
+    <string name="fix_nfc_action">Standard repair</string>
+    <string name="fix_nfc_strong">Advanced repair</string>
+    <string name="fix_nfc_strong_description">Global BakaSU settings</string>
+    <string name="fix_nfc_strong_warning">Enable “Hide SELinux modification” and turn off “Umount modules by default”? Apps using the default profile will see module changes.</string>
+    <string name="fix_nfc_strong_fixed">Both settings saved and verified. Restart the watch before testing NFC.</string>
+    <string name="fix_nfc_strong_ok">SELinux changes are already hidden and default module unmounting is off.</string>
+    <string name="fix_nfc_unavailable">Cannot change “Hide SELinux modification”. Check BakaSU support, root access and whether the setting is managed.</string>
+    <string name="fix_nfc_recovery_failed">Repair failed and the original settings could not be verified. Check both switches in BakaSU.</string>
+    <string name="fix_nfc_working">Repairing…</string>
     <string name="fix_nfc_status_ok">NFC profile is custom and module changes are enabled.</string>
     <string name="fix_nfc_status_fixed">NFC profile was repaired and verified.</string>
-    <string name="fix_nfc_status_failed">Could not check or repair the NFC profile: %1$s</string>
+    <string name="fix_nfc_status_failed">Repair failed (%1$s)</string>
     <string name="fix_nfc_package_missing">The Android NFC component was not found.</string>
 
     <!-- NFC refresh settings -->
